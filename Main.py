@@ -1,4 +1,11 @@
-from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QLineEdit ,QTableWidget
+from PySide6.QtWidgets import (
+    QApplication,
+    QLineEdit,
+    QPushButton,
+    QTableWidget,
+    QVBoxLayout,
+    QWidget,
+)
 
 class student_grades(QWidget):
     def __init__(self):
@@ -10,7 +17,7 @@ class student_grades(QWidget):
         self.selected_file = '' 
 
         self.setWindowTitle('Grades Correction')
-        self.resize(800, 600)
+        self.resize(360, 600)
 
         self.load_butten = QPushButton('load file')
 
@@ -23,11 +30,21 @@ class student_grades(QWidget):
             ['ID', 'Original Grades', 'Correct Grades']
         )
 
+        self.bonus_input = QLineEdit()
+        self.bonus_input.setPlaceholderText('Enter bunos points')
 
+        layout = QVBoxLayout(self)
+        layout.addWidget(self.load_butten)
+        layout.addWidget(self.table)
+        layout.addWidget(self.bonus_input)
+        layout.addWidget(self.update_butten)
+        layout.addWidget(self.about)
 
+def main():  
+    app = QApplication([])
+    window = student_grades()
+    window.show()
+    app.exec()
 
-app = QApplication([])
-window = QWidget()
-window.resize(400, 200)
-window.show()
-app.exec()
+if __name__ == "__main__":
+    main()
