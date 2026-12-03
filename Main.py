@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QTableWidget,
     QVBoxLayout,
-    QWidget,
+    QWidget,QTableWidgetItem,
 )
 
 class student_grades(QWidget):
@@ -20,6 +20,7 @@ class student_grades(QWidget):
         self.resize(360, 600)
 
         self.load_butten = QPushButton('load file')
+        self.load_butten.clicked.connect(self.load_file)
 
         self.update_butten = QPushButton('update grades')
 
@@ -32,6 +33,21 @@ class student_grades(QWidget):
 
         self.bonus_input = QLineEdit()
         self.bonus_input.setPlaceholderText('Enter bunos points')
+
+        def load_file(self):
+            self.selected_file = 'grades.csv'
+
+            self.student_ids = []
+            self.original_grades = []
+
+            with open(self.selected_file, 'r') as f:
+                for line in f:
+                    student_id, grade = line.strip().split(',')
+                    self.student_ids.append(student_id)
+                    self.original_grades.append(int(grade))
+
+            print(self.student_ids)
+            print(self.original_grades) 
 
         layout = QVBoxLayout(self)
         layout.addWidget(self.load_butten)
