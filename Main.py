@@ -17,7 +17,12 @@ class student_grades(QWidget):
         self.update_butten = QPushButton('update grades')
 
         self.about = QPushButton('About')
-        
+
+        self.table = QTableWidget(50, 3)
+        self.table.setHorizontalHeaderLabels(
+            ['ID', 'Original Grades', 'Correct Grades']
+        )
+
 
 
 
