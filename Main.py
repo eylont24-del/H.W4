@@ -34,20 +34,26 @@ class student_grades(QWidget):
         self.bonus_input = QLineEdit()
         self.bonus_input.setPlaceholderText('Enter bunos points')
 
-        def load_file(self):
-            self.selected_file = 'grades.csv'
+    def load_file(self):
+        self.selected_file = 'grades.csv'
+        self.student_ids = []
+        self.original_grades = []
 
-            self.student_ids = []
-            self.original_grades = []
+        with open(self.selected_file, 'r') as f:
+            for line in f:
+                student_id, grade = line.strip().split(',')
+                self.student_ids.append(student_id)
+                self.original_grades.append(int(grade))
+        self.fill_table()
 
-            with open(self.selected_file, 'r') as f:
-                for line in f:
-                    student_id, grade = line.strip().split(',')
-                    self.student_ids.append(student_id)
-                    self.original_grades.append(int(grade))
+        print(self.student_ids)
+        print(self.original_grades) 
 
-            print(self.student_ids)
-            print(self.original_grades) 
+        def fill_table(self):
+            self.table.clearContents()
+            for i in range(len(self.student_ids)):
+                self.table.setItem(i, 0, QTableWidgetItem(self.student_ids[i]))
+                self.table.setItem(i, 1, QTableWidgetItem(str(self.original_grades[i])))
 
         layout = QVBoxLayout(self)
         layout.addWidget(self.load_butten)
