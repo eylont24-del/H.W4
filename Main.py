@@ -96,8 +96,17 @@ class student_grades(QWidget):
         print(self.corrected_grades)
         self.fill_table()
 
-    
+    def update_file(self):
+        if self.selected_file == '':
+            return
 
+        with open(self.selected_file, 'w') as f:
+            f.write('ID,Grade\n')
+
+            for i in range(len(self.student_ids)):
+                f.write(f'{self.student_ids[i]},{self.corrected_grades[i]}\n')
+        print('File updated successfully')
+        
 def main():  
     app = QApplication([])
     window = student_grades()
