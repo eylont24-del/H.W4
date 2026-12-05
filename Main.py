@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QVBoxLayout,
     QWidget,QTableWidgetItem,
+    QFileDialog,
 )
 
 class student_grades(QWidget):
@@ -41,16 +42,28 @@ class student_grades(QWidget):
         layout.addWidget(self.update_butten)
         layout.addWidget(self.about)
 
+    
     def load_file(self):
+        file_name, _ = QFileDialog.getOpenFileName(
+            self, 'Select File', '', 'CSV Files (*.csv)'
+        )
+
+        if file_name == '':
+            return
+
+        self.selected_file = file_name
         self.selected_file = 'grades.csv'
         self.student_ids = []
         self.original_grades = []
+        self.corrected_grades = []
 
         with open(self.selected_file, 'r') as f:
+            next(f)
             for line in f:
                 student_id, grade = line.strip().split(',')
                 self.student_ids.append(student_id)
                 self.original_grades.append(int(grade))
+                self.corrected_grades.append(int(grade))
         self.fill_table()
 
         print(self.student_ids)
@@ -61,6 +74,7 @@ class student_grades(QWidget):
         for i in range(len(self.student_ids)):
             self.table.setItem(i, 0, QTableWidgetItem(self.student_ids[i]))
             self.table.setItem(i, 1, QTableWidgetItem(str(self.original_grades[i])))
+            self.table.setItem(i, 2, QTableWidgetItem(str(self.corrected_grades[i])))
 
     def calculate_bonus(self):
         bonus = int(self.bonus_input.text())
