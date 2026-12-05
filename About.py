@@ -11,7 +11,7 @@ class About(QWidget):
         self.title = QLabel('Grades Correction')
 
         self.link = QLabel(
-            '<a href="">'
+            '<a href="https://github.com/eylont24-del/H.W4">'
             'GitHub Repository</a>'
         )
 
