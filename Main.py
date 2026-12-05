@@ -5,8 +5,10 @@ from PySide6.QtWidgets import (
     QTableWidget,
     QVBoxLayout,
     QWidget,QTableWidgetItem,
-    QFileDialog,
+    QFileDialog,QLabel,
 )
+import os
+from About import About
 
 class student_grades(QWidget):
     def __init__(self):
@@ -27,6 +29,7 @@ class student_grades(QWidget):
         self.update_butten.clicked.connect(self.update_file)
 
         self.about = QPushButton('About')
+        self.about.clicked.connect(self.show_about)
 
         self.table = QTableWidget(50, 3)
         self.table.setHorizontalHeaderLabels(
@@ -106,7 +109,13 @@ class student_grades(QWidget):
             for i in range(len(self.student_ids)):
                 f.write(f'{self.student_ids[i]},{self.corrected_grades[i]}\n')
         print('File updated successfully')
-        
+        os.startfile(self.selected_file)
+
+    def show_about(self):
+        self.about_window = About()
+        self.about_window.show()
+
+
 def main():  
     app = QApplication([])
     window = student_grades()
@@ -115,3 +124,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
