@@ -52,18 +52,20 @@ class student_grades(QWidget):
             return
 
         self.selected_file = file_name
-        self.selected_file = 'grades.csv'
+
         self.student_ids = []
         self.original_grades = []
         self.corrected_grades = []
 
         with open(self.selected_file, 'r') as f:
             next(f)
+
             for line in f:
                 student_id, grade = line.strip().split(',')
                 self.student_ids.append(student_id)
                 self.original_grades.append(int(grade))
                 self.corrected_grades.append(int(grade))
+
         self.fill_table()
 
         print(self.student_ids)
