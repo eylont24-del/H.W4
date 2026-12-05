@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import (
     QApplication,
+    QHeaderView,
     QLineEdit,
     QPushButton,
     QTableWidget,
@@ -13,6 +14,7 @@ from About import About
 class student_grades(QWidget):
     def __init__(self):
         super().__init__()
+        self.setObjectName('mainWindow')
 
         self.student_ids = []
         self.original_grades = []
@@ -20,23 +22,31 @@ class student_grades(QWidget):
         self.selected_file = '' 
 
         self.setWindowTitle('Grades Correction')
-        self.resize(360, 600)
+        self.resize(600, 600)
 
         self.load_butten = QPushButton('load file')
+        self.load_butten.setObjectName('loadButton')
         self.load_butten.clicked.connect(self.load_file)
 
         self.update_butten = QPushButton('update grades')
+        self.update_butten.setObjectName('updateButton')
         self.update_butten.clicked.connect(self.update_file)
 
         self.about = QPushButton('About')
+        self.about.setObjectName('aboutButton')
         self.about.clicked.connect(self.show_about)
 
         self.table = QTableWidget(50, 3)
+        self.table.setObjectName('gradesTable')
+        self.table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.Stretch
+        )
         self.table.setHorizontalHeaderLabels(
             ['ID', 'Original Grades', 'Correct Grades']
         )
 
         self.bonus_input = QLineEdit()
+        self.bonus_input.setObjectName('bonusInput')
         self.bonus_input.setPlaceholderText('Enter bunos points')
         self.bonus_input.returnPressed.connect(self.calculate_bonus)
         layout = QVBoxLayout(self)
@@ -118,6 +128,10 @@ class student_grades(QWidget):
 
 def main():  
     app = QApplication([])
+
+    with open('style.qss') as f:
+        app.setStyleSheet(f.read())
+        
     window = student_grades()
     window.show()
     app.exec()

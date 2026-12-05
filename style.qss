@@ -1,0 +1,104 @@
+QWidget {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+
+QWidget#mainWindow, QWidget#aboutWindow {
+    background-color: #f1f5f9;
+}
+
+QPushButton {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-weight: bold;
+    min-height: 20px;
+    padding: 8px 12px;
+}
+
+QPushButton#loadButton {
+    background-color: #17365d;
+    color: white;
+}
+
+QPushButton#loadButton:hover {
+    background-color: #244b78;
+}
+
+QPushButton#loadButton:pressed {
+    background-color: #102744;
+}
+
+QPushButton#updateButton {
+    background-color: #287c8e;
+    color: white;
+}
+
+QPushButton#updateButton:hover {
+    background-color: #3395a8;
+}
+
+QPushButton#updateButton:pressed {
+    background-color: #1c6271;
+}
+
+QPushButton#aboutButton {
+    background-color: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #17365d;
+}
+
+QPushButton#aboutButton:hover {
+    background-color: #d3deeb;
+}
+
+QPushButton#aboutButton:pressed {
+    background-color: #c2d0e0;
+}
+
+QLineEdit#bonusInput {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 9px 11px;
+}
+
+QTableWidget#gradesTable {
+    background-color: white;
+    alternate-background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    gridline-color: #e2e8f0;
+    selection-background-color: #dbeafe;
+    selection-color: #17365d;
+}
+
+QTableWidget#gradesTable::item {
+    padding: 6px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+QTableWidget#gradesTable::item:selected {
+    background-color: #dbeafe;
+    color: #17365d;
+}
+
+QHeaderView::section {
+    background-color: #17365d;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 9px 7px;
+}
+
+QLabel#aboutTitle {
+    color: #17365d;
+    font-size: 16pt;
+    font-weight: bold;
+}
+
+QLabel#githubLink {
+    background-color: transparent;
+    color: #287c8e;
+}
