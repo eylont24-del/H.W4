@@ -24,6 +24,7 @@ class student_grades(QWidget):
         self.load_butten.clicked.connect(self.load_file)
 
         self.update_butten = QPushButton('update grades')
+        self.update_butten.clicked.connect(self.update_file)
 
         self.about = QPushButton('About')
 
@@ -80,6 +81,7 @@ class student_grades(QWidget):
 
     def calculate_bonus(self):
         bonus = int(self.bonus_input.text())
+        print(bonus)
 
         self.corrected_grades = []
 
@@ -91,7 +93,10 @@ class student_grades(QWidget):
 
             self.corrected_grades.append(corrected_grade)
 
+        print(self.corrected_grades)
         self.fill_table()
+
+    
 
 def main():  
     app = QApplication([])
